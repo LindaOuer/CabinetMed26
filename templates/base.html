@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cabinet médical - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'AccountApp/css/bootstrap.min.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    {% block header %}
+        {% include "header.html" %}
+    {% endblock %}
+
+    <main class="container my-4 flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+        {% include "footer.html" with classe="3A" %}
+    {% endblock %}
+
+    <script src="{% static 'AccountApp/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

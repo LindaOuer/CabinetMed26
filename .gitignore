@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Databases, except the demo database given to the students
+*.sqlite3
+!/cabinet_medical.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Uploaded files (prescriptions) and collected static files
+/media/
+/staticfiles/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs and test coverage
+*.log
+.coverage
+.coverage.*
+htmlcov/
+
+# Backups and temporary files
+*.bak
+*.swp
+*~
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# AI assistants
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.agents/
+.mcp.json
+.codex/
+.gemini/
+GEMINI.md
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.aider*
+.continue/
+.cline/
+.clinerules
+.roo/

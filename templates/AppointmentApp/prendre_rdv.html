@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Prendre un rendez-vous{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Prendre un rendez-vous</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Demander le rendez-vous" class="btn btn-success">
+    <a href="{% url 'mes_rdv' view.kwargs.patient_id %}" class="btn btn-secondary">Retour</a>
+</form>
+{% endblock %}

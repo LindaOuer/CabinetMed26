@@ -1,0 +1,19 @@
+{% load static %}
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'list_medecin' %}">
+            <img src="{% static 'AccountApp/img/logo_esprit.png' %}" alt="Logo" height="30" class="bg-white rounded px-1">
+            Cabinet médical
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-md-center">
+                <li class="nav-item"><a class="nav-link" href="{% url 'list_medecin' %}">Médecins</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'list_patient' %}">Patients</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'list_rdv' %}">Rendez-vous</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

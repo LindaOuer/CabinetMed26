@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Détail du rendez-vous{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Rendez-vous du {{ rdv.appointment_date|date:"d/m/Y à H:i" }}</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Patient</dt><dd class="col-sm-9">{{ rdv.patient }}</dd>
+    <dt class="col-sm-3">Médecin</dt><dd class="col-sm-9">{{ rdv.doctor }}</dd>
+    <dt class="col-sm-3">Durée</dt><dd class="col-sm-9">{{ rdv.duration_minutes }} minutes</dd>
+    <dt class="col-sm-3">Statut</dt><dd class="col-sm-9">{{ rdv.get_status_display }}</dd>
+    <dt class="col-sm-3">Motif</dt><dd class="col-sm-9">{{ rdv.reason }}</dd>
+    <dt class="col-sm-3">Ordonnance</dt>
+    <dd class="col-sm-9">
+        {% if rdv.prescription %}
+            <a href="{{ rdv.prescription.url }}" target="_blank">Télécharger l'ordonnance (PDF)</a>
+        {% else %}
+            Aucune ordonnance
+        {% endif %}
+    </dd>
+    <dt class="col-sm-3">Créé le</dt><dd class="col-sm-9">{{ rdv.created_at|date:"d/m/Y H:i" }}</dd>
+</dl>
+
+<a href="{% url 'mes_rdv' rdv.patient_id %}" class="btn btn-secondary">Rendez-vous du patient</a>
+<a href="{% url 'list_rdv' %}" class="btn btn-secondary">Retour</a>
+{% endblock %}
